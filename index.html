@@ -1,0 +1,738 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Name Licensing &amp; Royalty Agreement — KC-RL-2026-002</title>
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- jsPDF 2.5.1 CDN for Client-Side Password-Protected PDF Generation -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+
+  <!-- Google Fonts: Inter (UI) & Lora (Legal Document Typography) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Lora:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+            serif: ['Lora', 'Georgia', 'serif'],
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    body {
+      font-family: 'Inter', system-ui, sans-serif;
+      background-color: #f4f6f9;
+      color: #0f172a;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+
+    .legal-paper {
+      font-family: 'Lora', Georgia, serif;
+      line-height: 1.75;
+      color: #1e293b;
+      word-wrap: break-word;
+      overflow-wrap: break-word;
+    }
+
+    .legal-paper h1,
+    .legal-paper h2,
+    .legal-paper h3 {
+      font-family: 'Lora', Georgia, serif;
+      color: #0f172a;
+    }
+
+    @media (max-width: 768px) {
+      .legal-paper {
+        font-size: 14.5px;
+        line-height: 1.7;
+      }
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col overflow-x-hidden">
+  <!-- Toast Notification -->
+  <div id="toast" class="fixed bottom-5 right-5 z-50 hidden items-center gap-2.5 bg-slate-900 text-white text-xs sm:text-sm font-medium px-4 py-3 rounded-xl shadow-lg border border-slate-700">
+    <svg id="toast-icon" class="w-4 h-4 text-emerald-400 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+      <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+    </svg>
+    <span id="toast-message"></span>
+  </div>
+
+  <header class="sticky top-0 z-40 bg-white/95 backdrop-blur border-b border-slate-200 shadow-sm">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 py-3.5 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+      <div class="flex items-center gap-3">
+        <div class="w-9 h-9 rounded-lg bg-indigo-950 text-white flex items-center justify-center font-serif font-bold text-lg shrink-0">
+          §
+        </div>
+        <div>
+          <h1 class="text-sm sm:text-base font-bold text-slate-900 leading-tight">Name Licensing &amp; Royalty Agreement</h1>
+          <p class="text-xs text-slate-500">Document ID: <span data-bind="documentId" class="font-medium text-slate-700">KC-RL-2026-002</span> &bull; Read-Only Review &amp; PDF Download</p>
+        </div>
+      </div>
+
+      <button
+        type="button"
+        onclick="generateProtectedPDF()"
+        class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-4 py-2.5 bg-indigo-700 hover:bg-indigo-800 active:bg-indigo-900 text-white text-xs sm:text-sm font-semibold rounded-xl shadow-sm transition-colors"
+      >
+        <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" />
+        </svg>
+        Download Password-Protected PDF
+      </button>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="flex-1 max-w-4xl w-full mx-auto px-3 sm:px-6 py-4 sm:py-8 space-y-5 sm:space-y-6">
+
+    <!-- Top Password Protection Notice Banner -->
+    <div class="bg-indigo-50 border border-indigo-200 rounded-2xl p-4 sm:p-5 flex items-start gap-3">
+      <div class="w-9 h-9 rounded-xl bg-indigo-100 text-indigo-700 flex items-center justify-center shrink-0 mt-0.5">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" />
+        </svg>
+      </div>
+      <div class="text-xs sm:text-sm text-indigo-950 space-y-1 min-w-0">
+        <p class="font-bold text-indigo-900">PDF Password Protection</p>
+        <p class="text-indigo-900/90 leading-relaxed">
+          The downloaded PDF is password-protected. To open it, enter the <strong>last 4 digits of your mobile number</strong> followed by your <strong>birth date and month (DDMM)</strong>.
+        </p>
+      </div>
+    </div>
+
+    <!-- Legal Document Paper Card -->
+    <article class="legal-paper bg-white border border-slate-200 rounded-2xl shadow-md p-5 sm:p-10 md:p-14">
+
+      <!-- Document Header -->
+      <div class="border-b-2 border-slate-900 pb-5 sm:pb-6 mb-6 sm:mb-7">
+        <div class="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-4">
+          <div class="min-w-0">
+            <p class="font-sans text-[11px] sm:text-xs font-bold uppercase tracking-widest text-indigo-700 mb-1.5">Private Digital Agreement &bull; India</p>
+            <h1 class="text-xl sm:text-3xl font-bold tracking-tight text-slate-900">NAME LICENSING &amp; ROYALTY AGREEMENT</h1>
+            <p class="text-xs sm:text-sm text-slate-600 mt-1.5">Covered Products: VarBiller, VarLedger, Varen &amp; VarCadz</p>
+          </div>
+
+          <div class="font-sans text-xs bg-slate-50 border border-slate-200 rounded-xl p-3.5 space-y-1.5 w-full sm:w-auto sm:shrink-0">
+            <div><span class="font-semibold text-slate-500">Document ID:</span> <span class="font-bold text-slate-900" data-bind="docId">KC-RL-2026-002</span></div>
+            <div><span class="font-semibold text-slate-500">Effective Date:</span> <span class="font-bold text-slate-900" data-bind="effectiveDate">27 December 2026</span></div>
+            <div><span class="font-semibold text-slate-500">Jurisdiction:</span> <span class="font-semibold text-slate-800" data-bind="jurisdiction">Tiruchirappalli (Trichy), Tamil Nadu, India</span></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Preamble & Parties -->
+      <div class="mb-7 sm:mb-8 space-y-4 text-sm sm:text-base">
+        <p>
+          This <strong>Name Licensing &amp; Royalty Agreement</strong> (the <strong>&ldquo;Agreement&rdquo;</strong>) is made and entered into on <strong data-bind="effectiveDate">27 December 2026</strong>, at <span data-bind="jurisdiction">Tiruchirappalli (Trichy), Tamil Nadu, India</span>, by and between:
+        </p>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 my-5">
+          <div class="border border-slate-200 rounded-xl p-4 bg-slate-50/60 break-words">
+            <p class="font-sans text-[11px] font-bold uppercase tracking-wider text-slate-500 mb-1">Party 1 (<span data-bind="party1Role">Licensee / Product Owner</span>)</p>
+            <p class="font-bold text-slate-900 text-base" data-bind="party1Name">Keerthivasan C</p>
+            <p class="text-xs sm:text-sm text-slate-700 mt-1.5"><strong>Address:</strong> <span data-bind="party1Address"></span></p>
+            <p class="text-xs sm:text-sm text-slate-700 mt-0.5"><strong>Email:</strong> <span data-bind="party1Email"></span></p>
+          </div>
+
+          <div class="border border-slate-200 rounded-xl p-4 bg-slate-50/60 break-words">
+            <p class="font-sans text-[11px] font-bold uppercase tracking-wider text-slate-500 mb-1">Party 2 (<span data-bind="party2Role">Licensor / Name Holder</span>)</p>
+            <p class="font-bold text-slate-900 text-base" data-bind="party2Name">Varshini VS</p>
+            <p class="text-xs sm:text-sm text-slate-700 mt-1.5"><strong>Address:</strong> <span data-bind="party2Address"></span></p>
+            <p class="text-xs sm:text-sm text-slate-700 mt-0.5"><strong>Email:</strong> <span data-bind="party2Email"></span></p>
+          </div>
+        </div>
+
+        <p>
+          <strong data-bind="party1Name">Keerthivasan C</strong> (the <strong>&ldquo;Licensee&rdquo;</strong>) and <strong data-bind="party2Name">Varshini VS</strong> (the <strong>&ldquo;Licensor&rdquo;</strong>) are individually referred to as a <strong>&ldquo;Party&rdquo;</strong> and collectively as the <strong>&ldquo;Parties.&rdquo;</strong>
+        </p>
+      </div>
+
+      <!-- Numbered Legal Clauses -->
+      <div class="space-y-6 text-sm sm:text-base">
+        <section>
+          <h2 class="text-base sm:text-lg font-bold mb-2">1. Grant of Name License &amp; Covered Products</h2>
+          <p class="mb-2.5">
+            The Licensor (<strong data-bind="p2Name">Varshini VS</strong>) hereby grants the Licensee (<strong data-bind="p1Name">Keerthivasan C</strong>) a perpetual, irrevocable, worldwide license to use her name and associated identity elements in connection with four (4) specific software products designed to solve daily and Information Technology (IT) problems (collectively, the <strong>&ldquo;Covered Products&rdquo;</strong>):
+          </p>
+          <ol id="covered-products-list" class="list-decimal pl-6 mb-2.5 space-y-1 font-semibold text-slate-900">
+            <li>VarBiller</li>
+            <li>VarLedger</li>
+            <li>Varen</li>
+            <li>VarCadz</li>
+          </ol>
+          <p>
+            Both Parties expressly agree that this Agreement applies <strong>strictly and exclusively</strong> to the four Covered Products listed above. No other products, services, or future projects within the Licensee&rsquo;s ecosystem are covered under this Agreement unless added by a formal written amendment signed by both Parties.
+          </p>
+        </section>
+
+        <section>
+          <h2 class="text-base sm:text-lg font-bold mb-2">2. Royalty Calculation &amp; Net Profit Basis</h2>
+          <p>
+            In consideration for the name license granted under Clause 1, the Licensee agrees to pay the Licensor an annual royalty equal to <strong>ten percent (10%) of the Licensee&rsquo;s seventy percent (70%) profit share</strong>, which equals exactly <strong>seven percent (7%) of the total Net Profit</strong> generated strictly by the four Covered Products (<strong>VarBiller, VarLedger, Varen, and VarCadz</strong>).
+          </p>
+        </section>
+
+        <section>
+          <h2 class="text-base sm:text-lg font-bold mb-2">3. Income-Only Trigger &amp; No Investment</h2>
+          <p>
+            The Licensor is not required to make any financial investment or capital contribution toward the development or operation of the Covered Products. Royalty payments are triggered <strong>strictly when the Covered Products generate positive Net Profit</strong>, defined as gross revenue actually received from the four Covered Products minus all direct operating, cloud hosting, software, marketing, payment processing, and applicable tax expenses. If the Net Profit of the Covered Products is zero or negative in any financial year, the royalty payable for that year shall be <strong>INR 0 (Zero Rupees)</strong>.
+          </p>
+        </section>
+
+        <section>
+          <h2 class="text-base sm:text-lg font-bold mb-2">4. Source of Payment &amp; Co-Founder Protection</h2>
+          <p>
+            The royalty payable under this Agreement is a personal obligation of the Licensee and shall be deducted <strong>solely from Keerthivasan C&rsquo;s 70% share</strong> of Net Profit. Co-founder <strong>Kishore C&rsquo;s 30% share</strong> of Net Profit shall remain completely untouched, unencumbered, and unaffected by this Agreement.
+          </p>
+        </section>
+
+        <section>
+          <h2 class="text-base sm:text-lg font-bold mb-2">5. Annual Payout Schedule</h2>
+          <p>
+            Royalties shall be calculated and paid <strong>Yearly (annually)</strong> within <strong>thirty (30) days</strong> following the close of each financial year. Each annual payment shall be accompanied by a clear written summary Net Profit statement covering the four Covered Products (VarBiller, VarLedger, Varen, and VarCadz).
+          </p>
+        </section>
+
+        <section>
+          <h2 class="text-base sm:text-lg font-bold mb-2">6. No Ownership, Equity, or Control</h2>
+          <p>
+            This Agreement grants the Licensor solely the contractual right to receive the specified 7% Net Profit royalty from the four Covered Products. Nothing in this Agreement confers upon the Licensor any equity, shares, ownership of source code or intellectual property, voting rights, or management and decision-making authority over the business or any of its products.
+          </p>
+        </section>
+
+        <section>
+          <h2 class="text-base sm:text-lg font-bold mb-2">7. Brand Continuity &amp; Trademark Rights</h2>
+          <p>
+            So long as the Licensee fulfills the royalty obligations set forth in this Agreement, the name license granted herein shall remain <strong>perpetual and irrevocable</strong>, ensuring that the Covered Products are permanently protected from forced rebranding. The Licensee retains the full right to register, own, and maintain trademarks, brand assets, and domain names for <strong>VarBiller, VarLedger, Varen, and VarCadz</strong>.
+          </p>
+        </section>
+
+        <section>
+          <h2 class="text-base sm:text-lg font-bold mb-2">8. Confidentiality</h2>
+          <p>
+            Both Parties agree to keep all financial statements, Net Profit figures, business records, and the commercial terms of this Agreement strictly confidential, and shall not disclose such information to any third party without the prior written consent of the other Party, except as required by law.
+          </p>
+        </section>
+
+        <section>
+          <h2 class="text-base sm:text-lg font-bold mb-2">9. Governing Law &amp; Jurisdiction</h2>
+          <p>
+            This Agreement shall be governed by and construed in accordance with the laws of <strong>India</strong>, including the <strong>Indian Contract Act, 1872</strong> and the <strong>Information Technology Act, 2000</strong>. Any dispute arising out of or relating to this Agreement shall be subject to the exclusive jurisdiction of the competent courts located in <strong data-bind="jurisdiction">Trichy (Tiruchirappalli), Tamil Nadu, India</strong>.
+          </p>
+        </section>
+
+        <!-- Static Execution & Signature Block (For Reference / Offline or E-Sign Execution) -->
+        <section class="pt-6 mt-8 border-t-2 border-slate-200">
+          <h2 class="text-base sm:text-lg font-bold mb-2">Execution &amp; Signature Block</h2>
+          <p class="text-xs sm:text-sm text-slate-600 mb-5 sm:mb-6">
+            IN WITNESS WHEREOF, the Parties have executed this Name Licensing &amp; Royalty Agreement as of the dates written below.
+          </p>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-6 font-sans">
+            <!-- Party 1 Static Signature Block -->
+            <div class="border border-slate-200 rounded-xl p-4 sm:p-5 bg-slate-50/50 space-y-3.5 break-words">
+              <p class="text-[11px] font-bold uppercase tracking-wider text-slate-500">For Party 1 (Licensee / Product Owner)</p>
+              <div class="pt-8 border-b border-slate-400"></div>
+              <p class="text-xs text-slate-500 -mt-2">Authorized Signature</p>
+              <div class="text-xs text-slate-700 space-y-1.5 pt-1 leading-relaxed">
+                <div><span class="font-semibold text-slate-500">Name:</span> <strong class="text-slate-900" data-bind="party1Name">Keerthivasan C</strong></div>
+                <div><span class="font-semibold text-slate-500">Role:</span> <span data-bind="party1Role">Licensee / Product Owner</span></div>
+                <div><span class="font-semibold text-slate-500">Address:</span> <span data-bind="party1Address"></span></div>
+                <div><span class="font-semibold text-slate-500">Date:</span> <strong class="text-slate-900" data-bind="party1Date">27 December 2026</strong></div>
+              </div>
+            </div>
+
+            <!-- Party 2 Static Signature Block -->
+            <div class="border border-slate-200 rounded-xl p-4 sm:p-5 bg-slate-50/50 space-y-3.5 break-words">
+              <p class="text-[11px] font-bold uppercase tracking-wider text-slate-500">For Party 2 (Licensor / Name Holder)</p>
+              <div class="pt-8 border-b border-slate-400"></div>
+              <p class="text-xs text-slate-500 -mt-2">Authorized Signature</p>
+              <div class="text-xs text-slate-700 space-y-1.5 pt-1 leading-relaxed">
+                <div><span class="font-semibold text-slate-500">Name:</span> <strong class="text-slate-900" data-bind="party2Name">Varshini VS</strong></div>
+                <div><span class="font-semibold text-slate-500">Role:</span> <span data-bind="party2Role">Licensor / Name Holder</span></div>
+                <div><span class="font-semibold text-slate-500">Address:</span> <span data-bind="party2Address"></span></div>
+                <div><span class="font-semibold text-slate-500">Date:</span> <strong class="text-slate-900" data-bind="party2Date"></strong></div>
+              </div>
+            </div>
+          </div>
+        </section>
+      </div>
+    </article>
+
+    <!-- Bottom Download Card with Password Notice -->
+    <section class="bg-white border border-slate-200 rounded-2xl shadow-sm p-5 sm:p-7 text-center space-y-4">
+      <div class="max-w-xl mx-auto space-y-2">
+        <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-indigo-50 border border-indigo-200 text-indigo-800 text-xs font-semibold">
+          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" />
+          </svg>
+          PDF Password Protection
+        </div>
+        <h3 class="text-base sm:text-lg font-bold text-slate-900">Ready to Download Your Copy?</h3>
+        <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
+          The downloaded PDF is password-protected. To open it, enter the <strong>last 4 digits of your mobile number</strong> followed by your <strong>birth date and month (DDMM)</strong>.
+        </p>
+      </div>
+
+      <div class="pt-1">
+        <button
+          type="button"
+          onclick="generateProtectedPDF()"
+          class="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 px-6 py-3.5 bg-indigo-700 hover:bg-indigo-800 active:bg-indigo-900 text-white text-sm font-semibold rounded-xl shadow-md transition-colors"
+        >
+          <svg class="w-5 h-5 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+          </svg>
+          Download Password-Protected PDF
+        </button>
+      </div>
+    </section>
+
+    <footer class="text-center text-xs text-slate-500 pb-6">
+      &copy; 2026 Keerthivasan C &bull; Document ID: <span data-bind="documentId">KC-RL-2026-002</span>
+    </footer>
+  </main>
+
+  <script>
+    /**
+     * =========================================================================
+     * EASY-TO-EDIT CONFIGURATION BLOCK
+     * Update addresses, emails, dates, products, or PDF password here.
+     * =========================================================================
+     */
+    const CONFIG = {
+      docId: "KC-RL-2026-002",
+      effectiveDate: "27 December 2026",
+      jurisdiction: "Tiruchirappalli (Trichy), Tamil Nadu, India",
+      party1Name: "Keerthivasan C",
+      party1Role: "Licensee / Product Owner",
+      party1Address: "Thottiyam, Trichy, TamilNadu",
+      party1Email: "keerthivasanchelladurai@gmail.com",
+      party1Date: "27 December 2026",
+      party2Name: "Varshini VS",
+      party2Role: "Licensor / Name Holder",
+      party2Address: "Seelanaickenpatti, Salem, TamilNadu",
+      party2Email: "varshinivss27@gmail.com",
+      party2Date: new Date().toLocaleDateString("en-GB", {
+        day: "2-digit",
+        month: "long",
+        year: "numeric"
+      }),
+      pdfPassword: "99992711",
+      coveredProducts: ["VarBiller", "VarLedger", "Varen", "VarCadz"]
+    };
+
+    /**
+     * Displays a brief toast notification (never uses alert/confirm).
+     */
+    let toastTimer = null;
+    function showToast(message, isError = false) {
+      const toast = document.getElementById("toast");
+      const msgEl = document.getElementById("toast-message");
+      const iconEl = document.getElementById("toast-icon");
+
+      msgEl.textContent = message;
+      iconEl.classList.toggle("text-emerald-400", !isError);
+      iconEl.classList.toggle("text-rose-400", isError);
+
+      toast.classList.remove("hidden");
+      toast.classList.add("flex");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        toast.classList.add("hidden");
+        toast.classList.remove("flex");
+      }, 3500);
+    }
+
+    /**
+     * Hydrates the HTML document with values from CONFIG.
+     */
+    function populateDocument() {
+      // Refresh Party 2's date to the exact current date on load
+      CONFIG.party2Date = new Date().toLocaleDateString("en-GB", {
+        day: "2-digit",
+        month: "long",
+        year: "numeric"
+      });
+
+      const bindings = {
+        docId: CONFIG.docId,
+        documentId: CONFIG.docId,
+        effectiveDate: CONFIG.effectiveDate,
+        jurisdiction: CONFIG.jurisdiction,
+        party1Name: CONFIG.party1Name,
+        party1Role: CONFIG.party1Role,
+        party1Address: CONFIG.party1Address,
+        party1Email: CONFIG.party1Email,
+        party1Date: CONFIG.party1Date,
+        party2Name: CONFIG.party2Name,
+        party2Role: CONFIG.party2Role,
+        party2Address: CONFIG.party2Address,
+        party2Email: CONFIG.party2Email,
+        party2Date: CONFIG.party2Date,
+        p1Name: CONFIG.party1Name,
+        p2Name: CONFIG.party2Name
+      };
+
+      document.querySelectorAll("[data-bind]").forEach((el) => {
+        const key = el.getAttribute("data-bind");
+        if (bindings[key] !== undefined) {
+          el.textContent = bindings[key];
+        }
+      });
+
+      const listEl = document.getElementById("covered-products-list");
+      if (listEl) {
+        listEl.innerHTML = "";
+        CONFIG.coveredProducts.forEach((product) => {
+          const li = document.createElement("li");
+          li.textContent = product;
+          listEl.appendChild(li);
+        });
+      }
+    }
+
+    /**
+     * Generates and downloads a real password-protected multi-page A4 PDF
+     * using jsPDF 2.5.1 client-side encryption.
+     */
+    function generateProtectedPDF() {
+      try {
+        if (!window.jspdf || !window.jspdf.jsPDF) {
+          showToast("PDF library failed to load. Please refresh and try again.", true);
+          return;
+        }
+
+        // Ensure Party 2's date is always the current date at download time
+        CONFIG.party2Date = new Date().toLocaleDateString("en-GB", {
+          day: "2-digit",
+          month: "long",
+          year: "numeric"
+        });
+
+        const { jsPDF } = window.jspdf;
+        const doc = new jsPDF({
+          orientation: "p",
+          unit: "mm",
+          format: "a4",
+          encryption: {
+            userPassword: CONFIG.pdfPassword,
+            ownerPassword: CONFIG.pdfPassword,
+            userPermissions: ["print", "copy"]
+          }
+        });
+
+        const pageWidth = doc.internal.pageSize.getWidth();
+        const pageHeight = doc.internal.pageSize.getHeight();
+        const marginX = 20;
+        const maxWidth = pageWidth - marginX * 2;
+        const bottomLimit = pageHeight - 22;
+        let y = 20;
+
+        function ensureSpace(requiredHeight) {
+          if (y + requiredHeight > bottomLimit) {
+            doc.addPage();
+            y = 20;
+          }
+        }
+
+        function drawDivider(color = [203, 213, 225], lineWidth = 0.3) {
+          doc.setDrawColor(...color);
+          doc.setLineWidth(lineWidth);
+          doc.line(marginX, y, pageWidth - marginX, y);
+          y += 5;
+        }
+
+        function writeWrappedText(text, fontSize = 10, fontStyle = "normal", color = [30, 41, 59], lineGap = 5) {
+          doc.setFont("times", fontStyle);
+          doc.setFontSize(fontSize);
+          doc.setTextColor(...color);
+          const lines = doc.splitTextToSize(text, maxWidth);
+          lines.forEach((line) => {
+            ensureSpace(lineGap);
+            doc.text(line, marginX, y);
+            y += lineGap;
+          });
+        }
+
+        function writeClause(title, bodyParagraphs) {
+          ensureSpace(16);
+          y += 2;
+          doc.setFont("times", "bold");
+          doc.setFontSize(11.5);
+          doc.setTextColor(15, 23, 42);
+          doc.text(title, marginX, y);
+          y += 6;
+
+          bodyParagraphs.forEach((para) => {
+            writeWrappedText(para, 10, "normal", [30, 41, 59], 5.2);
+            y += 2;
+          });
+        }
+
+        // --- Header ---
+        doc.setFont("helvetica", "bold");
+        doc.setFontSize(8.5);
+        doc.setTextColor(67, 56, 202);
+        doc.text("PRIVATE DIGITAL AGREEMENT  |  INDIA", marginX, y);
+        y += 6.5;
+
+        doc.setFont("times", "bold");
+        doc.setFontSize(18);
+        doc.setTextColor(15, 23, 42);
+        doc.text("NAME LICENSING & ROYALTY AGREEMENT", marginX, y);
+        y += 6;
+
+        doc.setFont("helvetica", "normal");
+        doc.setFontSize(9);
+        doc.setTextColor(71, 85, 105);
+        doc.text(`Document ID: ${CONFIG.docId}   |   Effective Date: ${CONFIG.effectiveDate}`, marginX, y);
+        y += 4.8;
+        doc.text(`Jurisdiction: ${CONFIG.jurisdiction}`, marginX, y);
+        y += 5;
+
+        drawDivider([15, 23, 42], 0.6);
+
+        // --- Preamble ---
+        writeWrappedText(
+          `This Name Licensing & Royalty Agreement (the "Agreement") is made and entered into on ${CONFIG.effectiveDate}, at ${CONFIG.jurisdiction}, by and between:`,
+          10,
+          "normal",
+          [30, 41, 59],
+          5.2
+        );
+        y += 2;
+
+        // --- Party Boxes ---
+        const colGap = 6;
+        const boxWidth = (maxWidth - colGap) / 2;
+        const p1AddrLines = doc.splitTextToSize(`Address: ${CONFIG.party1Address}`, boxWidth - 8);
+        const p2AddrLines = doc.splitTextToSize(`Address: ${CONFIG.party2Address}`, boxWidth - 8);
+        const boxHeight = Math.max(p1AddrLines.length, p2AddrLines.length) * 4.5 + 22;
+
+        ensureSpace(boxHeight + 4);
+        const boxStartY = y;
+
+        // Party 1 Box
+        doc.setDrawColor(203, 213, 225);
+        doc.setFillColor(248, 250, 252);
+        doc.roundedRect(marginX, boxStartY, boxWidth, boxHeight, 2, 2, "FD");
+        doc.setFont("helvetica", "bold");
+        doc.setFontSize(7.5);
+        doc.setTextColor(100, 116, 139);
+        doc.text(`PARTY 1 (${CONFIG.party1Role.toUpperCase()})`, marginX + 4, boxStartY + 5.5);
+        doc.setFont("times", "bold");
+        doc.setFontSize(11);
+        doc.setTextColor(15, 23, 42);
+        doc.text(CONFIG.party1Name, marginX + 4, boxStartY + 11.5);
+        doc.setFont("times", "normal");
+        doc.setFontSize(9);
+        doc.setTextColor(51, 65, 85);
+        let p1Y = boxStartY + 16.5;
+        p1AddrLines.forEach((line) => {
+          doc.text(line, marginX + 4, p1Y);
+          p1Y += 4.3;
+        });
+        doc.text(`Email: ${CONFIG.party1Email}`, marginX + 4, p1Y);
+
+        // Party 2 Box
+        const box2X = marginX + boxWidth + colGap;
+        doc.setDrawColor(203, 213, 225);
+        doc.setFillColor(248, 250, 252);
+        doc.roundedRect(box2X, boxStartY, boxWidth, boxHeight, 2, 2, "FD");
+        doc.setFont("helvetica", "bold");
+        doc.setFontSize(7.5);
+        doc.setTextColor(100, 116, 139);
+        doc.text(`PARTY 2 (${CONFIG.party2Role.toUpperCase()})`, box2X + 4, boxStartY + 5.5);
+        doc.setFont("times", "bold");
+        doc.setFontSize(11);
+        doc.setTextColor(15, 23, 42);
+        doc.text(CONFIG.party2Name, box2X + 4, boxStartY + 11.5);
+        doc.setFont("times", "normal");
+        doc.setFontSize(9);
+        doc.setTextColor(51, 65, 85);
+        let p2Y = boxStartY + 16.5;
+        p2AddrLines.forEach((line) => {
+          doc.text(line, box2X + 4, p2Y);
+          p2Y += 4.3;
+        });
+        doc.text(`Email: ${CONFIG.party2Email}`, box2X + 4, p2Y);
+
+        y = boxStartY + boxHeight + 6;
+
+        writeWrappedText(
+          `${CONFIG.party1Name} (the "Licensee") and ${CONFIG.party2Name} (the "Licensor") are individually referred to as a "Party" and collectively as the "Parties."`,
+          10,
+          "normal",
+          [30, 41, 59],
+          5.2
+        );
+        y += 2;
+
+        // --- Clauses 1 to 9 ---
+        const productsFormatted = CONFIG.coveredProducts.join(", ");
+
+        writeClause("1. Grant of Name License & Covered Products", [
+          `The Licensor (${CONFIG.party2Name}) hereby grants the Licensee (${CONFIG.party1Name}) a perpetual, irrevocable, worldwide license to use her name and associated identity elements in connection with four (4) specific software products designed to solve daily and Information Technology (IT) problems (collectively, the "Covered Products"):`,
+          `    1. ${CONFIG.coveredProducts[0]}    |    2. ${CONFIG.coveredProducts[1]}    |    3. ${CONFIG.coveredProducts[2]}    |    4. ${CONFIG.coveredProducts[3]}`,
+          `Both Parties expressly agree that this Agreement applies strictly and exclusively to the four Covered Products listed above. No other products, services, or future projects within the Licensee's ecosystem are covered under this Agreement unless added by a formal written amendment signed by both Parties.`
+        ]);
+
+        writeClause("2. Royalty Calculation & Net Profit Basis", [
+          `In consideration for the name license granted under Clause 1, the Licensee agrees to pay the Licensor an annual royalty equal to ten percent (10%) of the Licensee's seventy percent (70%) profit share, which equals exactly seven percent (7%) of the total Net Profit generated strictly by the four Covered Products (${productsFormatted}).`
+        ]);
+
+        writeClause("3. Income-Only Trigger & No Investment", [
+          `The Licensor is not required to make any financial investment or capital contribution toward the development or operation of the Covered Products. Royalty payments are triggered strictly when the Covered Products generate positive Net Profit, defined as gross revenue actually received from the four Covered Products minus all direct operating, cloud hosting, software, marketing, payment processing, and applicable tax expenses. If the Net Profit of the Covered Products is zero or negative in any financial year, the royalty payable for that year shall be INR 0 (Zero Rupees).`
+        ]);
+
+        writeClause("4. Source of Payment & Co-Founder Protection", [
+          `The royalty payable under this Agreement is a personal obligation of the Licensee and shall be deducted solely from ${CONFIG.party1Name}'s 70% share of Net Profit. Co-founder Kishore C's 30% share of Net Profit shall remain completely untouched, unencumbered, and unaffected by this Agreement.`
+        ]);
+
+        writeClause("5. Annual Payout Schedule", [
+          `Royalties shall be calculated and paid Yearly (annually) within thirty (30) days following the close of each financial year. Each annual payment shall be accompanied by a clear written summary Net Profit statement covering the four Covered Products (${productsFormatted}).`
+        ]);
+
+        writeClause("6. No Ownership, Equity, or Control", [
+          `This Agreement grants the Licensor solely the contractual right to receive the specified 7% Net Profit royalty from the four Covered Products. Nothing in this Agreement confers upon the Licensor any equity, shares, ownership of source code or intellectual property, voting rights, or management and decision-making authority over the business or any of its products.`
+        ]);
+
+        writeClause("7. Brand Continuity & Trademark Rights", [
+          `So long as the Licensee fulfills the royalty obligations set forth in this Agreement, the name license granted herein shall remain perpetual and irrevocable, ensuring that the Covered Products are permanently protected from forced rebranding. The Licensee retains the full right to register, own, and maintain trademarks, brand assets, and domain names for ${productsFormatted}.`
+        ]);
+
+        writeClause("8. Confidentiality", [
+          `Both Parties agree to keep all financial statements, Net Profit figures, business records, and the commercial terms of this Agreement strictly confidential, and shall not disclose such information to any third party without the prior written consent of the other Party, except as required by law.`
+        ]);
+
+        writeClause("9. Governing Law & Jurisdiction", [
+          `This Agreement shall be governed by and construed in accordance with the laws of India, including the Indian Contract Act, 1872 and the Information Technology Act, 2000. Any dispute arising out of or relating to this Agreement shall be subject to the exclusive jurisdiction of the competent courts located in ${CONFIG.jurisdiction}.`
+        ]);
+
+        // --- Static Execution & Signature Block ---
+        const p1SigAddrLines = doc.splitTextToSize(`Address: ${CONFIG.party1Address}`, boxWidth - 8);
+        const p2SigAddrLines = doc.splitTextToSize(`Address: ${CONFIG.party2Address}`, boxWidth - 8);
+        const sigAddrHeight = Math.max(p1SigAddrLines.length, p2SigAddrLines.length) * 4.2;
+        const sigBoxH = 38 + sigAddrHeight;
+
+        ensureSpace(sigBoxH + 22);
+        y += 3;
+        drawDivider([148, 163, 184], 0.4);
+
+        doc.setFont("times", "bold");
+        doc.setFontSize(12);
+        doc.setTextColor(15, 23, 42);
+        doc.text("Execution & Signature Block", marginX, y);
+        y += 5.5;
+
+        writeWrappedText(
+          "IN WITNESS WHEREOF, the Parties have executed this Name Licensing & Royalty Agreement as of the dates written below.",
+          9.5,
+          "italic",
+          [71, 85, 105],
+          4.8
+        );
+        y += 4;
+
+        const sigBoxY = y;
+
+        // Party 1 Signature Box
+        doc.setDrawColor(203, 213, 225);
+        doc.setFillColor(248, 250, 252);
+        doc.roundedRect(marginX, sigBoxY, boxWidth, sigBoxH, 2, 2, "FD");
+        doc.setFont("helvetica", "bold");
+        doc.setFontSize(7.5);
+        doc.setTextColor(100, 116, 139);
+        doc.text("FOR PARTY 1 (LICENSEE / PRODUCT OWNER)", marginX + 4, sigBoxY + 6);
+        doc.setDrawColor(100, 116, 139);
+        doc.line(marginX + 4, sigBoxY + 17, marginX + boxWidth - 4, sigBoxY + 17);
+        doc.setFont("helvetica", "normal");
+        doc.setFontSize(7.5);
+        doc.text("Authorized Signature", marginX + 4, sigBoxY + 20.5);
+        doc.setFont("times", "bold");
+        doc.setFontSize(9.5);
+        doc.setTextColor(15, 23, 42);
+        doc.text(`Name: ${CONFIG.party1Name}`, marginX + 4, sigBoxY + 26);
+        doc.setFont("times", "normal");
+        doc.setFontSize(9);
+        doc.setTextColor(51, 65, 85);
+        doc.text(`Role: ${CONFIG.party1Role}`, marginX + 4, sigBoxY + 30.2);
+        let s1Y = sigBoxY + 34.4;
+        p1SigAddrLines.forEach((line) => {
+          doc.text(line, marginX + 4, s1Y);
+          s1Y += 4.2;
+        });
+        doc.setFont("times", "bold");
+        doc.setTextColor(15, 23, 42);
+        doc.text(`Date: ${CONFIG.party1Date}`, marginX + 4, s1Y + 0.5);
+
+        // Party 2 Signature Box
+        doc.setDrawColor(203, 213, 225);
+        doc.setFillColor(248, 250, 252);
+        doc.roundedRect(box2X, sigBoxY, boxWidth, sigBoxH, 2, 2, "FD");
+        doc.setFont("helvetica", "bold");
+        doc.setFontSize(7.5);
+        doc.setTextColor(100, 116, 139);
+        doc.text("FOR PARTY 2 (LICENSOR / NAME HOLDER)", box2X + 4, sigBoxY + 6);
+        doc.setDrawColor(100, 116, 139);
+        doc.line(box2X + 4, sigBoxY + 17, box2X + boxWidth - 4, sigBoxY + 17);
+        doc.setFont("helvetica", "normal");
+        doc.setFontSize(7.5);
+        doc.text("Authorized Signature", box2X + 4, sigBoxY + 20.5);
+        doc.setFont("times", "bold");
+        doc.setFontSize(9.5);
+        doc.setTextColor(15, 23, 42);
+        doc.text(`Name: ${CONFIG.party2Name}`, box2X + 4, sigBoxY + 26);
+        doc.setFont("times", "normal");
+        doc.setFontSize(9);
+        doc.setTextColor(51, 65, 85);
+        doc.text(`Role: ${CONFIG.party2Role}`, box2X + 4, sigBoxY + 30.2);
+        let s2Y = sigBoxY + 34.4;
+        p2SigAddrLines.forEach((line) => {
+          doc.text(line, box2X + 4, s2Y);
+          s2Y += 4.2;
+        });
+        doc.setFont("times", "bold");
+        doc.setTextColor(15, 23, 42);
+        doc.text(`Date: ${CONFIG.party2Date}`, box2X + 4, s2Y + 0.5);
+
+        // --- Page Numbers in Footer ("Page X of Y") ---
+        const totalPages = doc.internal.getNumberOfPages();
+        for (let i = 1; i <= totalPages; i++) {
+          doc.setPage(i);
+          doc.setDrawColor(226, 232, 240);
+          doc.setLineWidth(0.25);
+          doc.line(marginX, pageHeight - 14, pageWidth - marginX, pageHeight - 14);
+          doc.setFont("helvetica", "normal");
+          doc.setFontSize(8);
+          doc.setTextColor(100, 116, 139);
+          doc.text(`Name Licensing & Royalty Agreement  |  ${CONFIG.docId}`, marginX, pageHeight - 9);
+          doc.text(`Page ${i} of ${totalPages}`, pageWidth - marginX, pageHeight - 9, { align: "right" });
+        }
+
+        doc.save(`Name_Licensing_Royalty_Agreement_${CONFIG.docId}.pdf`);
+        showToast("Password-protected PDF downloaded.");
+      } catch (err) {
+        console.error("PDF generation error:", err);
+        showToast("Unable to generate PDF. Please try again.", true);
+      }
+    }
+
+    window.addEventListener("DOMContentLoaded", populateDocument);
+  </script>
+</body>
+</html>
